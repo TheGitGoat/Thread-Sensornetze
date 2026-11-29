@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="280" viewBox="0 0 440 280">
+<g font-family="DejaVu Sans, sans-serif" text-anchor="middle" fill="#23373b">
+<polygon points="20,4 104,4 114,14 114,34 104,44 20,44 10,34 10,14" fill="#2d579c"/>
+<rect x="326" y="4" width="104" height="40" rx="20" fill="#00a9ce"/>
+<g fill="white" font-size="16" font-weight="bold"><text x="62" y="30">Parent</text><text x="378" y="30">SED</text></g>
+<g stroke="#8e9da5" stroke-width="1.5" stroke-dasharray="5 4"><path d="M62 44 V268"/><path d="M378 44 V268"/></g>
+<g font-size="12"><rect x="5" y="53" width="114" height="20" fill="#e5eff4"/><text x="62" y="67">Paket puffern</text><rect x="335" y="53" width="86" height="20" fill="#e5eff4"/><text x="378" y="67">Schläft</text></g>
+<rect x="374" y="81" width="8" height="162" rx="2" fill="#00a9ce"/>
+<g font-size="14"><text x="220" y="99">Data Request</text><text x="220" y="140">ACK (Frame Pending = 1)</text><text x="220" y="181">Data</text><text x="220" y="222">ACK</text></g>
+<g stroke-width="2" fill="none"><path d="M374 108 H62 M62 108 L72 103 M62 108 L72 113" stroke="#eb811b"/><path d="M62 149 H374 M374 149 L364 144 M374 149 L364 154" stroke="#23373b"/><path d="M62 190 H374 M374 190 L364 185 M374 190 L364 195" stroke="#eb811b"/><path d="M374 231 H62 M62 231 L72 226 M62 231 L72 236" stroke="#23373b"/></g>
+<rect x="335" y="251" width="86" height="22" fill="#e5eff4"/><text x="378" y="266" font-size="12">Schläft</text>
+</g></svg>

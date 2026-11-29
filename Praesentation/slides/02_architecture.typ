@@ -1,66 +1,8 @@
 #set text(hyphenate: true)
 
 = Thread-Architektur
+//Jan
 
-== Der Thread-Protokollstack
-
-#align(center)[
-  #table(
-    columns: (2.1fr, 3.4fr),
-    stroke: 0.8pt + rgb("#dddddd"),
-    inset: 9pt,
-
-    table.header(
-      [*Schicht*],
-      [*Funktion*],
-    ),
-
-    table.cell(fill: rgb("#e5eff4"))[
-      *Anwendung*
-    ],
-    [Matter, CoAP oder eigene Anwendungen],
-
-    table.cell(fill: rgb("#fce9d8"))[
-      *UDP / Transport*
-    ],
-    [Datenaustausch zwischen Endpunkten],
-
-    table.cell(fill: rgb("#fce9d8"))[
-      *IPv6 / Routing*
-    ],
-    [Adressierung und Paketweiterleitung],
-
-    table.cell(fill: rgb("#fce9d8"))[
-      *6LoWPAN*
-    ],
-    [Anpassung von IPv6 an kleine Funkframes],
-
-    table.cell(fill: rgb("#eeeeee"))[
-      *IEEE 802.15.4 MAC*
-    ],
-    [Medienzugriff und MAC-Sicherheit],
-
-    table.cell(fill: rgb("#eeeeee"))[
-      *IEEE 802.15.4 PHY*
-    ],
-    [Physikalische Funkübertragung],
-  )
-]
-
-#v(0.5em)
-
-#align(center)[
-  #text(size: 12pt, fill: rgb("#eb811b"))[
-    Thread verbindet standardisierte IP-Kommunikation
-    mit energieeffizienter Funktechnik.
-  ]
-]
-
-#v(1fr)
-#text(size: 9pt, fill: gray)[
-  Quelle: Thread Group – Technical Overview;
-  OpenThread – Thread Primer
-]
 
 == Rollen für Paketweiterleitung
 
@@ -135,7 +77,7 @@
 
       - Kommuniziert über einen Parent
       - Leitet keine fremden Pakete weiter
-      - Kann als Sleepy End Device arbeiten
+      - Funkempfänger zeitweise deaktivierbar
     ],
   )
 ]
@@ -223,221 +165,647 @@
 
 
 
-== Mesh-Netzwerk und Netzwerkrollen
+== ECD Up- und Downgrading
 
-#grid(
-  columns: (1.2fr, 1fr),
-  gutter: 18pt,
+#let color-ecd = rgb("#2d579c")
+#let color-extender = rgb("2d579c")
+#let color-arrow = rgb("#000000")
 
-  [
-    #align(center)[
-      #text(weight: "bold")[Vereinfachte Topologie]
-
-      #v(0.7em)
-
-      #box(
-        fill: rgb("#23373b"),
-        radius: 6pt,
-        inset: 12pt,
-      )[
-        #text(fill: white)[Leader]
-      ]
-
-      #v(0.4em)
-      #text(fill: gray)[Funkverbindungen]
-      #v(0.4em)
-
-      #grid(
-        columns: (1fr, 1fr),
-        gutter: 10pt,
-
-        box(
-          fill: rgb("#fce9d8"),
-          radius: 6pt,
-          inset: 10pt,
-        )[
-          #align(center)[Router A]
-        ],
-
-        box(
-          fill: rgb("#fce9d8"),
-          radius: 6pt,
-          inset: 10pt,
-        )[
-          #align(center)[Router B]
-        ],
-      )
-
-      #v(0.7em)
-
-      #grid(
-        columns: (1fr, 1fr),
-        gutter: 10pt,
-
-        box(
-          fill: rgb("#e5eff4"),
-          radius: 6pt,
-          inset: 10pt,
-        )[
-          #align(center)[End Device]
-        ],
-
-        box(
-          fill: rgb("#e5eff4"),
-          radius: 6pt,
-          inset: 10pt,
-        )[
-          #align(center)[Sleepy ED]
-        ],
-      )
-    ]
-  ],
-
-  [
-    *Leader*
-
-    - Verwaltet Routerinformationen
-    - Genau einer pro Partition
-
-    *Router*
-
-    - Leitet Pakete weiter
-    - Verbindet Netzwerkteilnehmer
-
-    *End Device*
-
-    - Kommuniziert über einen Parent
-    - Leitet keine fremden Pakete weiter
-  ],
-)
-
-#v(1fr)
-#text(size: 9pt, fill: gray)[
-  Quelle: OpenThread – Node Roles and Types
-]
-
-
-== Gerätetypen in Thread
-
-#table(
-  columns: (1.2fr, 2fr, 2fr),
-  stroke: 0.8pt + rgb("#dddddd"),
-  inset: 10pt,
-
-  table.header(
-    [*Eigenschaft*],
-    [*Full Thread Device (FTD)*],
-    [*Minimal Thread Device (MTD)*],
-  ),
-
-  [Rollen],
-  [Router oder End Device],
-  [Nur End Device],
-
-  [Paketweiterleitung],
-  [Als Router möglich],
-  [Keine Weiterleitung für andere Geräte],
-
-  [Funkbetrieb],
-  [Ständig empfangsbereit],
-  [Je nach Typ auch Schlafmodus],
-
-  [Beispiele],
-  [Router, Full End Device],
-  [MED, Sleepy End Device],
-)
-
-#v(1em)
+#let layout-height = 360pt
+#let image-width = 60%
 
 #block(
-  fill: rgb("#f5f7f7"),
-  radius: 6pt,
-  inset: 12pt,
+  width: 100%,
+  height: layout-height,
 )[
-  *Wichtige Unterscheidung:*
+  // Netzwerkgrafik rechts
+  #place(right + horizon)[
+    #image(
+      "../images/03_Upgrade.png",
+      width: image-width,
+    )
+  ]
 
-  Ein FTD ist nicht automatisch ein Router.
-  Ein MTD kann dagegen niemals die Routerrolle übernehmen.
-]
-
-#v(1fr)
-#text(size: 9pt, fill: gray)[
-  Quelle: OpenThread – Node Roles and Types
-]
-
-
-== Border Router: Verbindung zu anderen IP-Netzen
-
-#align(center)[
+  // Textbereich links
   #grid(
-    columns: (1fr, auto, 1.2fr, auto, 1fr),
-    gutter: 8pt,
-    align: center,
+    columns: (1fr,),
+    rows: (1fr,),
+    align: left + top,
 
-    box(
-      fill: rgb("#e5eff4"),
-      radius: 6pt,
-      inset: 12pt,
-    )[
-      #align(center)[
-        *Thread-Mesh*
+    [
+      #block(width: 37.5%)[
 
-        #text(size: 12pt)[
-          Sensoren und Aktoren
+        #text(weight: "bold", size: 22pt)[
+          Upgrade:
+        ]
+
+        #v(0.8em)
+
+        // Ausgangszustand: stark abgerundet
+        #block(
+          width: 100%,
+          fill: color-ecd,
+          radius: 25pt,
+          inset: 14pt,
+        )[
+          #align(center)[
+            #text(fill:white)[
+              *Standby ECD*
+
+            #text(size: 14pt)[End Device]
+            ]
+            
+          ]
+        ]
+
+        // Pfeil mit Trigger
+        #grid(
+          columns: (25%, 75%),
+          align: center + horizon,
+
+          [
+            #text(
+              size: 65pt,
+              fill: color-arrow,
+            )[#sym.arrow.b]
+          ],
+
+          [
+            #align(left)[
+
+              Beitrittsversuch eines neuen Geräts
+            ]
+          ],
+        )
+
+        // Zielzustand: Achteck
+        #block(
+          width: 100%,
+          height: 65pt,
+        )[
+          #layout(size => {
+            let w = size.width
+            let h = 65pt
+            let c = 15pt
+
+            place(top + left)[
+              #polygon(
+                fill: color-extender,
+                stroke: none,
+                (c, 0pt),
+                (w - c, 0pt),
+                (w, c),
+                (w, h - c),
+                (w - c, h),
+                (c, h),
+                (0pt, h - c),
+                (0pt, c),
+              )
+            ]
+          })
+
+          #place(center + horizon)[
+            #text(fill: white)[
+              *Mesh Extender*
+
+              #text(size: 14pt)[Aktive Routerrolle]
+            ]
+          ]
         ]
       ]
-    ],
-
-    text(size: 22pt)[↔],
-
-    box(
-      fill: rgb("#fce9d8"),
-      radius: 6pt,
-      inset: 12pt,
-    )[
-      #align(center)[
-        *Border Router*
-
-        #text(size: 12pt)[
-          IPv6-Weiterleitung
-        ]
-      ]
-    ],
-
-    text(size: 22pt)[↔],
-
-    box(
-      fill: rgb("#e5eff4"),
-      radius: 6pt,
-      inset: 12pt,
-    )[
-      #align(center)[
-        *LAN / WLAN*
-
-        #text(size: 12pt)[
-          Weitere IP-Geräte
-        ]
-      ]
-    ],
+    ]
   )
 ]
 
-#v(1.2em)
+== ECD Up- und Downgrading
 
-- Verbindet Thread mit anderen IP-Netzwerken
-- Ermöglicht IPv6-Kommunikation über Netzgrenzen
-- Stellt notwendige Netzwerkinformationen bereit
-- Mehrere Border Router pro Thread-Netzwerk möglich
+#let color-ecd = rgb("#2d579c")
+#let color-extender = rgb("#2d579c")
+#let color-arrow = rgb("#000000")
 
-#v(0.6em)
+#let layout-height = 360pt
+#let image-width = 60%
 
-#text(fill: rgb("#eb811b"), weight: "bold")[
-  Thread benötigt keinen Border Router für
-  die interne Kommunikation im Mesh.
+#block(
+  width: 100%,
+  height: layout-height,
+)[
+  // Netzwerkgrafik rechts
+  #place(right + horizon)[
+    #image(
+      "../images/03_Downgrade.png",
+      width: image-width,
+    )
+  ]
+
+  // Textbereich links
+  #grid(
+    columns: (1fr,),
+    rows: (1fr,),
+    align: left + top,
+
+    [
+      #block(width: 37.5%)[
+
+        #text(weight: "bold", size: 22pt)[
+          Downgrade:
+        ]
+
+        #v(0.8em)
+
+        // Ausgangszustand: Achteck
+        #block(
+          width: 100%,
+          height: 65pt,
+        )[
+          #layout(size => {
+            let w = size.width
+            let h = 65pt
+            let c = 15pt
+
+            place(top + left)[
+              #polygon(
+                fill: color-extender,
+                stroke: none,
+                (c, 0pt),
+                (w - c, 0pt),
+                (w, c),
+                (w, h - c),
+                (w - c, h),
+                (c, h),
+                (0pt, h - c),
+                (0pt, c),
+              )
+            ]
+          })
+
+          #place(center + horizon)[
+            #text(fill: white)[
+              *Mesh Extender*
+
+              #text(size: 14pt)[Aktive Routerrolle]
+            ]
+          ]
+        ]
+
+        // Pfeil mit Trigger
+        #grid(
+          columns: (25%, 75%),
+          align: center + horizon,
+
+          [
+            #text(
+              size: 65pt,
+              fill: color-arrow,
+            )[#sym.arrow.b]
+          ],
+
+          [
+            #align(left)[
+              Mesh-Extender ohne Kind
+            ]
+          ],
+        )
+
+        // Zielzustand: stark abgerundet
+        #block(
+          width: 100%,
+          fill: color-ecd,
+          radius: 25pt,
+          inset: 14pt,
+        )[
+          #align(center)[
+            #text(fill: white)[
+              *Standby ECD*
+
+              #text(size: 14pt)[End Device]
+            ]
+          ]
+        ]
+      ]
+    ]
+  )
 ]
 
-#v(1fr)
-#text(size: 9pt, fill: gray)[
-  Quellen: OpenThread – Node Roles and Types;
-  Thread Group – Technical Overview
+
+== Partitionen
+
+#let color-box = rgb("#e5eff4")
+#let color-summary = rgb("#2d579c")
+
+#grid(
+  columns: (40%, 57.5%),
+  gutter: 2.5%,
+  align: horizon + left,
+
+  // Textbereich links
+  [
+    #set text(size: 18pt)
+    #set par(
+      leading: 0.5em,
+      spacing: 0.6em,
+      justify: false,
+    )
+    #set list(
+      spacing: 8pt,
+      tight: true,
+    )
+
+    // Box 1: Entstehung und Wiedervereinigung
+    #block(
+      width: 99%,
+      fill: color-box,
+      radius: 6pt,
+      inset: 12pt,
+      breakable: false,
+      spacing: 0pt,
+    )[
+      #text(weight: "bold")[
+        Entstehung und Wiedervereinigung
+      ]
+
+      #v(8pt)
+
+      - Funkverbindung zwischen Gerätegruppen bricht ab
+      - Netzwerk zerfällt in unabhängige Partitionen
+      - Automatische Vereinigung bei erneuter Verbindung
+    ]
+
+    #v(14pt)
+
+    // Box 2: Eigenständige Partitionen
+    #block(
+      width: 99%,
+      fill: color-box,
+      radius: 6pt,
+      inset: 12pt,
+      breakable: false,
+      spacing: 0pt,
+    )[
+      #text(weight: "bold")[
+        Eigenständige Partitionen
+      ]
+
+      #v(8pt)
+
+      Jede Partition organisiert sich selbstständig:
+
+      #v(6pt)
+
+      - Eigener Leader
+      - Eigene Router-ID-Zuweisungen
+      - Eigene Network Data
+    ]
+  ],
+
+  // Netzwerkgrafik und Kernaussage rechts
+  [
+    #align(center)[
+      #image(
+        "../images/03_Partitions.png",
+        width: 110%,
+      )
+
+      #v(-25pt)
+
+      #text(
+        size: 10pt,
+        fill: gray,
+      )[
+        Quelle: #link(
+          "https://openthread.io/guides/thread-primer/node-roles-and-types#partitions"
+        )[OpenThread – Node Roles and Types]
+      ]
+    ]
+
+    #v(10pt)
+
+    // Box 3: Kernaussage
+    #block(
+      width: 100%,
+      fill: color-summary,
+      radius: 6pt,
+      inset: 12pt,
+      breakable: false,
+      spacing: 0pt,
+    )[
+      #set text(size: 18pt, fill: white)
+      #set par(
+        leading: 0.5em,
+        spacing: 0.6em,
+      )
+
+      #text(weight: "bold")[
+        Ein Netzwerk – mehrere Partitionen
+      ]
+
+      #v(8pt)
+
+      Sicherheitsinformationen definieren das
+      Netzwerk, Funkkonnektivität definiert
+      die Partitionen.
+    ]
+  ],
+)
+
+== Gerätelimits
+
+// ========================================
+// ZENTRALE HÖHENANPASSUNG
+// ========================================
+
+#let height-factor = 1.3
+
+// Skalierungsfunktionen
+#let h(value) = value * height-factor
+#let s(value) = value * (1 + (height-factor - 1) * 0.5)
+
+// ========================================
+// FARBEN
+// ========================================
+
+// Farben der einzelnen Boxen
+#let color-leader = rgb("#222222")
+#let color-extender = rgb("#2d579c")
+#let color-end-device = rgb("#00a9ce")
+#let color-box = rgb("#e5eff4")
+#let color-summary = rgb("#2d579c")
+#let color-text = rgb("#23373b")
+
+// Farben der Skala
+#let color-upgrade = white
+#let color-target = rgb("#2d579c")
+#let color-downgrade = rgb("#c6d6e8")
+
+// ========================================
+// GRÖSSEN UND ABSTÄNDE
+// ========================================
+
+#let device-height = h(100pt)
+#let corner-size = h(14pt)
+#let device-gap = 12pt
+#let section-gap = h(12pt)
+
+#let number-size = s(34pt)
+#let role-size = s(18pt)
+#let description-size = s(13pt)
+
+// ========================================
+// FUNKTION FÜR DIE GERÄTEBOXEN
+// ========================================
+
+#let limit-box(
+  number,
+  role,
+  description,
+  color,
+  angular: false,
+  font-color: white,
+) = layout(size => {
+  let w = size.width
+  let bh = device-height
+  let c = corner-size
+
+  block(
+    width: w,
+    height: bh,
+    spacing: 0pt,
+    breakable: false,
+  )[
+    // Hintergrund
+    #place(top + left)[
+      #if angular {
+        polygon(
+          fill: color,
+          stroke: none,
+          (c, 0pt),
+          (w - c, 0pt),
+          (w, c),
+          (w, bh - c),
+          (w - c, bh),
+          (c, bh),
+          (0pt, bh - c),
+          (0pt, c),
+        )
+      } else {
+        rect(
+          width: w,
+          height: bh,
+          radius: bh / 2,
+          fill: color,
+          stroke: none,
+        )
+      }
+    ]
+
+    // Zahl
+    #place(top + left, dy: h(9pt))[
+      #block(width: w)[
+        #align(center)[
+          #text(
+            size: number-size,
+            weight: "bold",
+            fill: font-color,
+          )[#number]
+        ]
+      ]
+    ]
+
+    // Gerätebezeichnung
+    #place(top + left, dy: h(48pt))[
+      #block(width: w)[
+        #align(center)[
+          #text(
+            size: role-size,
+            weight: "bold",
+            fill: font-color,
+          )[#role]
+        ]
+      ]
+    ]
+
+    // Zusatzinformation
+    #place(top + left, dy: h(72pt))[
+      #block(width: w)[
+        #align(center)[
+          #text(
+            size: description-size,
+            fill: font-color,
+          )[#description]
+        ]
+      ]
+    ]
+  ]
+})
+
+// ========================================
+// GESAMTES FOLIENLAYOUT
+// ========================================
+
+#block(width: 100%)[
+  #set block(spacing: 0pt)
+  #set par(leading: 0.5em, spacing: 0pt)
+
+  #text(size: s(18pt), weight: "bold")[
+    Maximale Geräteanzahl pro Partition
+  ]
+
+  #v(h(10pt))
+
+  // Geräteboxen
+  #grid(
+    columns: (1fr, 1fr, 1fr),
+    gutter: device-gap,
+    align: top,
+
+    limit-box(
+      [1],
+      [Leader],
+      [Pro Partition],
+      color-leader,
+      angular: true,
+    ),
+
+    limit-box(
+      [32],
+      [Mesh Extender],
+      [Pro Partition (Inklusive Leader)],
+      color-extender,
+      angular: true,
+    ),
+
+    limit-box(
+      [511],
+      [End Devices],
+      [Pro Mesh Extender],
+      color-end-device,
+    ),
+  )
+
+  #v(section-gap)
+
+  // Dynamische Rollenverteilung
+  #block(
+    width: 100%,
+    fill: color-box,
+    radius: 6pt,
+    inset: (x: 16pt, y: h(12pt)),
+    breakable: false,
+  )[
+    #text(size: s(18pt), weight: "bold")[
+      Dynamische Anpassung der Mesh Extender
+    ]
+
+    #v(h(10pt))
+
+    // Skalenüberschrift
+    #grid(
+      columns: (16fr, 7fr, 9fr),
+      gutter: 0pt,
+
+      [],
+
+      [
+        #align(center)[
+          #text(
+            size: s(13pt),
+            weight: "bold",
+            fill: color-target,
+          )[Zielbereich: 16–23]
+        ]
+      ],
+
+      [],
+    )
+
+    #v(h(5pt))
+
+    // Farbige Skala
+    #grid(
+      columns: (16fr, 7fr, 9fr),
+      gutter: 0pt,
+
+      rect(
+        width: 100%,
+        height: h(16pt),
+        fill: color-upgrade,
+        stroke: none,
+      ),
+
+      rect(
+        width: 100%,
+        height: h(16pt),
+        fill: color-target,
+        stroke: none,
+      ),
+
+      rect(
+        width: 100%,
+        height: h(16pt),
+        fill: color-downgrade,
+        stroke: none,
+      ),
+    )
+
+    #v(h(4pt))
+
+    // Zahlen unter der Skala
+    #block(width: 100%, height: h(16pt))[
+      #layout(size => {
+        let w = size.width
+
+        for n in (0, 16, 23, 32) {
+          let x = w * n / 32
+
+          place(top + left, dx: x - 10pt)[
+            #block(width: 20pt)[
+              #align(center)[
+                #text(size: s(12pt))[#n]
+              ]
+            ]
+          ]
+        }
+      })
+    ]
+
+    #v(h(4pt))
+
+    // Beschreibung der Bereiche
+    #grid(
+      columns: (16fr, 7fr, 9fr),
+      gutter: 0pt,
+
+      [
+        #align(center)[
+          #text(size: s(13pt))[ECD-Upgrades]
+        ]
+      ],
+
+      [],
+
+      [
+        #align(center)[
+          #text(size: s(13pt))[Mögliche Downgrades]
+        ]
+      ],
+    )
+  ]
+
+  #v(section-gap)
+
+  // Kernaussage
+  #block(
+    width: 100%,
+    fill: color-summary,
+    radius: 6pt,
+    inset: (x: 12pt, y: h(10pt)),
+    breakable: false,
+  )[
+    #align(center)[
+      #text(size: s(16pt), fill: white)[
+        Die Gerätelimits gelten für jede
+        Partition unabhängig.
+      ]
+    ]
+  ]
 ]
