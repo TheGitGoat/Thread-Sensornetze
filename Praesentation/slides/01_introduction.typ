@@ -1,8 +1,8 @@
-#import "@preview/metropolyst:0.1.0": *
+#import "../config.typ": writer_lotte
 
 = Einführung in Thread
 
-== Was ist Thread?
+== Was ist Thread? #writer_lotte
 
 #block(
   fill: rgb("#f5f7f7"),
@@ -10,126 +10,97 @@
   inset: 14pt,
 )[
   #text(size: 22pt, weight: "bold")[
-    Thread ist ein IPv6-basiertes Funknetzwerkprotokoll
+    Thread ist ein IPv6-basiertes Netzwerkprotokoll
     für energieeffiziente IoT-Geräte.
   ]
 ]
 
 #v(1em)
 
-- Drahtlose Kommunikation über *IEEE 802.15.4*
+- Funkkommunikation auf Basis von *IEEE 802.15.4*
 - Selbstorganisierendes *Mesh-Netzwerk*
-- Direkte Kommunikation auf Basis von *IPv6*
-- Entwickelt für Geräte mit geringem Energiebedarf
-- Netzwerkprotokoll, unabhängig von der Anwendung
+- Direkte Kommunikation über *IPv6*
+- Unterstützt batteriebetriebene Geräte
+- Unabhängig von der Anwendungsschicht, z. B. Matter
 
 #v(0.5em)
 
 #text(fill: rgb("#eb811b"), weight: "bold")[
   Ziel: Sichere, zuverlässige und energieeffiziente
-  Vernetzung von IoT-Geräten.
+  Kommunikation zwischen IoT-Geräten.
 ]
 
 #v(1fr)
 #text(size: 9pt, fill: gray)[
-  Quelle: OpenThread – Thread Primer (Was ist Thread?)
+  Quelle: @openthread-primer
 ]
 
 
 
+== Warum brauchen wir Thread? #writer_lotte
 
-== Warum brauchen wir Thread?
+#v(1fr)
 
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 20pt,
-
-  [
-    *Herausforderungen im IoT*
-
-    - Viele verteilte Sensoren und Aktoren
-    - Batteriebetriebene Geräte
-    - Begrenzte Funkreichweite
-    - Zuverlässige Kommunikation erforderlich
-    - Unterschiedliche Hersteller und Systeme
-  ],
-
-  [
-    *Lösungsansätze von Thread*
-
-    - Energiesparende Endgeräte
-    - Mehrere Funkhops durch Mesh-Routing
-    - Automatische Netzwerkanpassung
-    - Verschlüsselte Kommunikation
-    - IPv6 als gemeinsame Grundlage
-  ],
-)
+- Niedriger Stromverbrauch (deutlich geringer als WLAN)
+- Geringe Latenz und schnelle Reaktionszeiten
+- Selbstheilendes Mesh-Netzwerk
+- Einfache und hohe Skalierbarkeit
+- Sichere Kommunikation durch AES-128-Verschlüsselung
 
 
+#v(2fr)
+#text(size: 9pt, fill: gray)[
+  Quellen: @openthread-primer; @threadgroup-benefits
+]
+
+
+== Typische Einsatzgebiete #writer_lotte
+
+#v(0.5fr)
+- Smart Home
+  - Beleuchtung, Thermostate, Tür- und Fenstersensoren
+- Gebäudeautomatisierung
+  - Raumklimasteuerung, Präsenzsensoren, Energiemanagement
+- Sicherheit und Zugangskontrolle
+  - Türkontakte, Alarmanlagen, Zutrittskontrollsysteme
+- Sensorik und Monitoring
+  - Temperaturmessung, Feuchtigkeit, Anlagenüberwachung
 
 #v(1fr)
 #text(size: 9pt, fill: gray)[
-  Quellen: OpenThread – Thread Primer;
-  Thread Group – Thread Benefits
+  Quelle: @threadgroup-overview
 ]
 
+== Thread im Vergleich
 
-== Typische Einsatzgebiete
+#v(0.5fr)
 
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 12pt,
+#table(
+  columns: (1.1fr, 1.4fr, 2fr),
+  align: (left, left, left),
+  inset: 8pt,
 
-  block(
-    fill: rgb("#e5eff4"),
-    radius: 6pt,
-    inset: 12pt,
-  )[
-    *Smart Home*
+  table.header(
+    [#strong[Standard]],
+    [#strong[Einsatzgebiet]],
+    [#strong[Eigenschaften]],
+  ),
 
-    - Beleuchtung
-    - Thermostate
-    - Tür- und Fenstersensoren
-  ],
+  [WLAN],
+  [Smartphones, Kameras],
+  [Hohe Datenrate, höherer Energiebedarf],
 
-  block(
-    fill: rgb("#e5eff4"),
-    radius: 6pt,
-    inset: 12pt,
-  )[
-    *Gebäudeautomatisierung*
+  [Bluetooth LE],
+  [Wearables, Sensoren],
+  [Geringer Energieverbrauch, kurze Reichweite],
 
-    - Raumklimasteuerung
-    - Präsenzsensoren
-    - Energiemanagement
-  ],
+  [Zigbee],
+  [Smart Home],
+  [Energieeffizientes Mesh-Netzwerk],
 
-  block(
-    fill: rgb("#e5eff4"),
-    radius: 6pt,
-    inset: 12pt,
-  )[
-    *Sensornetzwerke*
-
-    - Temperaturmessung
-    - Luftfeuchtigkeit
-    - Zustandsüberwachung
-  ],
-
-  block(
-    fill: rgb("#e5eff4"),
-    radius: 6pt,
-    inset: 12pt,
-  )[
-    *Vernetzte Aktoren*
-
-    - Schalter
-    - Ventile
-    - Steuerungssysteme
-  ],
+  [#strong[Thread]],
+  [#strong[Smart Home, IoT]],
+  [#strong[IPv6-basiertes, energieeffizientes Mesh-Netzwerk]],
 )
 
 #v(1fr)
-#text(size: 9pt, fill: gray)[
-  Quelle: Thread Group – Overview / Market Segments
-]

@@ -1,10 +1,12 @@
+#import "../config.typ": writer_jan
+
 #set text(hyphenate: true)
 
 = Thread-Architektur
 //Jan
 
 
-== Rollen für Paketweiterleitung
+== Rollen für Paketweiterleitung #writer_jan
 
 #let color-left = rgb("#2d579c")
 #let color-right = rgb("#00afd8")
@@ -83,7 +85,7 @@
 ]
 
 
-== Gerätetypen
+== Gerätetypen #writer_jan
 
 #let color-left = rgb("#ffffff")
 #let color-right = rgb("#ffffff")

@@ -1,3 +1,5 @@
+#import "../config.typ": writer_jan
+
 = Radio Duty Cycling
 // Jan – eigene schematische Darstellungen; Belege: ot-roles, ot-indirect, ot-cli.
 #let dc-blue = rgb("#2d579c")
