@@ -215,27 +215,27 @@ Dabei gilt:
 
 Execute in the CLI:
 ```text
-> prefix
-fda7:ebeb:12ae:1::/64 paos low 0800
+> prefix meshlocal
+fd30:b239:9a5c:5c8f::/64
 Done
 
 > netdata show
 Prefixes:
-fda7:ebeb:12ae:1::/64 paos low 0800
+fd80:3d9f:3998:1::/64 paos low d800
 Routes:
-fc00::/7 sa med 0800
-fda7:ebeb:12ae:2:0:0::/96 sn low 0800
+fc00::/7 sa med d800
+fd80:3d9f:3998:2:0:0::/96 sn low d800
 Services:
-44970 5d fd30b2399a5c5c8f4914fa6792180132d11f s 0800 0
-44970 01 4e000500000e10 s 0800 1
+44970 01 3b000500000e10 s d800 0
+44970 5d fd30b2399a5c5c8fa45781fe49d95f84d120 s d800 1
 Contexts:
-fda7:ebeb:12ae:1::/64 1 sc
+fd80:3d9f:3998:1::/64 1 sc
 Commissioning:
-53264 - - -
+55162 - - -
 Done
 ```
 
-**Mesh Local Prefix**: `fda7:ebeb:12ae:1::/64`
+**Mesh Local Prefix**: `fd30:b239:9a5c:5c8f`
 
 ### IPv6 address
 The address is build with `Mesh-Local-Präfix + 0000:00ff:fe00:RLOC16`
@@ -245,12 +245,14 @@ Example:
 > child table
 | ID  | RLOC16 | Timeout    | Age        | LQ In | C_VN |R|D|N|Ver|CSL|QMsgCnt|Suprvsn| Extended MAC     |
 +-----+--------+------------+------------+-------+------+-+-+-+---+---+-------+-------+------------------+
-|   1 | 0x0801 |        240 |          8 |     3 |  216 |0|0|0|  4| 0 |     0 |   129 | b229ae4b6a99deb7 |
-|   2 | 0x0802 |        240 |          6 |     3 |  216 |0|0|0|  4| 0 |     0 |   129 | eefa0f3236996bda |
+|   1 | 0xd801 |        240 |         10 |     3 |   63 |0|0|0|  4| 0 |     0 |   129 | b229ae4b6a99deb7 |
+|   2 | 0xd802 |        240 |          2 |     3 |   63 |0|0|0|  4| 0 |     0 |   129 | eefa0f3236996bda |
+
+Done
 ```
 
 **Child ID=1**:
-RLOC16 = `0x0801` IPv6: `fda7:ebeb:12ae:1:0:ff:fe00:801`
+RLOC16 = `0xd801` IPv6: `fd30:b239:9a5c:5c8f:0000:00ff:fe00:d801`
 
 
 ### Alternativ
