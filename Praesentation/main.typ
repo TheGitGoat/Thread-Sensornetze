@@ -13,6 +13,8 @@
 // Titelfolie
 #title-slide()
 
+#outline(depth: 1)
+
 // 01 - Einführung
 #include "slides/01_introduction.typ"
 
