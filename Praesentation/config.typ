@@ -33,3 +33,13 @@
 #let writer_lotte = writer_with_name("[Lotte]")
 #let writer_jan = writer_with_name("[Jan]")
 #let writer_anthony = writer_with_name("[Anthony]")
+
+#let cropped-image(path, width, height, left: 0pt, top: 0pt) = box(
+  width: width,
+  height: height,
+  clip: true,
+  place(
+    top + left,
+    image(path),
+  ),
+)
