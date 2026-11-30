@@ -13,9 +13,9 @@
 
     - IPv6-basierte Kommunikation
     - Energieeffiziente Endgeräte
-    - Selbstorganisierendes Mesh
+    - Selbstorganisierendes Mesh-Netzwerk
     - Standardisierte Funktechnik
-    - Dynamische Anpassung
+    - Integrierte Sicherheitsmechanismen
   ],
 
   [
@@ -24,8 +24,8 @@
     - Geringe Datenrate
     - Begrenzte Funkreichweite pro Hop
     - Latenz bei schlafenden Geräten
-    - Abhängigkeit von der Topologie
-    - Zusätzlicher Aufwand für externe Anbindung
+    - Begrenzte Anzahl aktiver Mesh Extender
+    - Zusätzliche Border Router für externe IP-Netze
   ],
 )
 
@@ -45,10 +45,28 @@
 
 #v(1fr)
 #text(size: 9pt, fill: gray)[
-  Quellen: OpenThread – Thread Primer;
-  Thread Group – Technical Overview
+  Quellen: @openthread-primer;
+  @threadgroup-overview
 ]
 
+== Erkenntnisse aus der praktischen Umsetzung #writer_lotte
+
+- Einfacher Netzwerkaufbau
+- Selbstorganisiernede Netzwerkstruktur
+- Effiziente Datenübertragung
+- Energieeffizienz
+- Dynamisches Routing
+
+#v(1em)
+
+#block(
+  fill: rgb("#fff3e5"),
+  radius: 6pt,
+  inset: 12pt,
+)[  
+
+  Thread macht komplexe Netzwerkorganisation für IoT-Geräte weitgehend automatisch – bei gleichzeitig effizienter Kommunikation.
+]
 
 == Zusammenfassung und Diskussion #writer_lotte
 
@@ -58,17 +76,7 @@
     energieeffizienter Mesh-Kommunikation.
   ]
 
-  #v(1.5em)
 
-  #text(size: 18pt, fill: rgb("#eb811b"))[
-    Architektur · Routing · Energieeffizienz
-  ]
-
-  #v(1em)
-
-  #text(size: 18pt)[
-    OpenThread · Wireshark · Self-Healing
-  ]
 
   #v(2em)
 
