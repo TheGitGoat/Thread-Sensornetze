@@ -4,6 +4,8 @@
 // Einheitliches Theme für die gesamte Präsentation
 #show: thread-theme
 
+#show footnote.entry: set text(size: 12pt)
+
 #set strong(delta: 500)
 
 // Titelfolie
