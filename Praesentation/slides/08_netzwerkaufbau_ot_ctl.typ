@@ -74,19 +74,16 @@
 Weitere Befehle: #link("https://openthread.io/reference/cli/concepts/netdata")
 ]
 
-#v(0.8em)
+#block(
+  fill: rgb("#f5f7f7"),
+  radius: 6pt,
+  inset: 10pt,
+)[
+  *Live-Demo:*
 
-#text(size: 12pt)[
-  Beispiel auf einem Border Router:
+  Befehle auf dem Border Router ausführen: `state, neighbor table, meshdiag topology children`
 ]
-HIER BILDER AUS DER CLI EINFÜGEN
-
-```sh
-sudo ot-ctl state
-sudo ot-ctl ipaddr
-sudo ot-ctl router table
-```
-
+ 
 #v(1fr)
 #text(size: 9pt, fill: gray)[
   Quelle: @openthread-cli
@@ -111,7 +108,7 @@ sudo ot-ctl router table
 
 #v(1em)
 
-*Beispiel: Neues Testnetz auf einem CLI-Gerät*
+*Beispiel: Neues Testnetz auf einem CLI-Gerät* <Netzwerkaubau>
 
 ```sh
 dataset init new
@@ -124,4 +121,26 @@ state
 #v(1fr)
 #text(size: 9pt, fill: gray)[
   Quelle: @openthread-cli
+]
+
+== Live-Demonstration #writer_lotte
+
+#v(1em)
+
+- Border Router läuft im Docker Container #footnote[https://openthread.io/guides/border-router/build-docker]
+- Netzwerkaufbau wie im vorherigen #link(<Netzwerkaubau>)[Beipsiel]
+- Geräte hinzugefügt mit dem `chip-tool` #footnote[https://project-chip.github.io/connectedhomeip-doc/development_controllers/chip-tool/chip_tool_guide.html]
+
+#v(2em)
+
+#block(
+  fill: rgb("#f5f7f7"),
+  radius: 6pt,
+  inset: 10pt,
+)[
+  *Live-Demo:*
+
+  - Netzwerktopologie
+  - Ping
+  - Routerausfall
 ]
