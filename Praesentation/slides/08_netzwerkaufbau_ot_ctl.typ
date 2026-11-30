@@ -1,8 +1,8 @@
 #import "../config.typ": writer_lotte
 
-= Netzwerkmanagement mit ot-ctl
+= Netzwerkmanagement
 
-== OpenThread CLI und ot-ctl #writer_lotte
+== Netzwerkmanagement mit ot-ctl #writer_lotte
 
 #block(
   fill: rgb("#f5f7f7"),
@@ -16,7 +16,19 @@
   Linux-basierten OpenThread Border Router.
 ]
 
-#v(1em)
+#v(0.5em)
+
+#block(
+  fill: rgb("#334a66"),
+  radius: 6pt,
+  inset: 14pt,
+)[
+  #text(fill: white, size: 20pt)[
+    \$ docker exec -it otbr ot-ctl
+  ]
+]
+
+#v(0.8em)
 
 - Netzwerkparameter konfigurieren
 - Gerätestatus und IPv6-Adressen anzeigen
@@ -25,14 +37,9 @@
 
 #v(0.8em)
 
-#text(fill: rgb("#eb811b"), weight: "bold")[
-  Auf Mikrocontroller-Boards wird häufig
-  direkt die OpenThread CLI verwendet.
-]
-
 #v(1fr)
 #text(size: 9pt, fill: gray)[
-  Quelle: OpenThread – CLI Command Reference
+  Quelle: @openthread-cli
 ]
 
 
@@ -51,27 +58,28 @@
   [`state`],
   [Aktuelle Thread-Rolle anzeigen],
 
-  [`ipaddr`],
-  [IPv6-Adressen anzeigen],
-
-  [`neighbor table`],
-  [Nachbarn untersuchen],
-
-  [`router table`],
-  [Router und Routinginformationen],
+  [`child/router/neighbor table`],
+  [Knoten der entsprechenden Rollen untersuchen],
 
   [`dataset active`],
   [Aktiven Netzwerkdatensatz anzeigen],
 
   [`ping <IPv6-Adresse>`],
   [IPv6-Erreichbarkeit prüfen],
+
+  [`meshdiag topology children`],
+  [Topology inkl. aller Children anzeigen],
 )
+#text(size: 15pt)[
+Weitere Befehle: #link("https://openthread.io/reference/cli/concepts/netdata")
+]
 
 #v(0.8em)
 
 #text(size: 12pt)[
   Beispiel auf einem Border Router:
 ]
+HIER BILDER AUS DER CLI EINFÜGEN
 
 ```sh
 sudo ot-ctl state
@@ -81,7 +89,7 @@ sudo ot-ctl router table
 
 #v(1fr)
 #text(size: 9pt, fill: gray)[
-  Quelle: OpenThread – CLI Command Reference
+  Quelle: @openthread-cli
 ]
 
 
@@ -115,5 +123,5 @@ state
 
 #v(1fr)
 #text(size: 9pt, fill: gray)[
-  Quelle: OpenThread – CLI Command Reference
+  Quelle: @openthread-cli
 ]

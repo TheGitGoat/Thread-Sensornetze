@@ -3,7 +3,6 @@
 = Einführung in Thread
 
 == Was ist Thread? #writer_lotte
-
 #block(
   fill: rgb("#f5f7f7"),
   radius: 6pt,
@@ -20,7 +19,6 @@
 - Funkkommunikation auf Basis von *IEEE 802.15.4*
 - Selbstorganisierendes *Mesh-Netzwerk*
 - Direkte Kommunikation über *IPv6*
-- Unterstützt batteriebetriebene Geräte
 - Unabhängig von der Anwendungsschicht, z. B. Matter
 
 #v(0.5em)
