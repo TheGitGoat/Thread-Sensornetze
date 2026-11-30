@@ -15,6 +15,14 @@
 )
 
 #let print_writer = true //deaktivert Zuordnungs-Tags
+#let print_slide_time = true
+
+
+#let write_slide_time(time) = {
+  if print_slide_time {
+    text("[" + str(time) + "]", size: 13pt)
+  }
+}
 
 #let writer_with_name(name) = {
   if print_writer {
