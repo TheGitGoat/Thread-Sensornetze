@@ -1,6 +1,6 @@
-#import "../config.typ": writer_jan
+#import "../config.typ": writer_jan, write_slide_time
 
-= Radio Duty Cycling
+= Radio Duty Cycling 
 // Jan – eigene schematische Darstellungen; Belege: ot-roles, ot-indirect, ot-cli.
 #let dc-blue = rgb("#2d579c")
 #let dc-pale = rgb("#e5eff4")
@@ -8,7 +8,7 @@
 #let dc-orange = rgb("#eb811b")
 #let dc-muted = rgb("#b8c5cc")
 
-== Funkaktivität und Energiebedarf
+== Funkaktivität und Energiebedarf 
 #{
   let height-factor = 1.0
   let sh(x) = x * height-factor
@@ -44,7 +44,7 @@
   ]
 }
 
-== Sleepy End Device: indirekte Übertragung
+== Sleepy End Device: indirekte Übertragung 
 #{
   let height-factor = 1.0
   let sh(x) = x * height-factor
@@ -68,7 +68,10 @@
         #image("../images/07_SED_Sequence.svg", width: 100%, height: total-height - 20pt, fit: "contain")
       ]
     ],
-    [#info([Polling-Verfahren], [Parent puffert Nachrichten. Das SED wacht regelmäßig auf und fragt sie ab.])
+    [#info([Polling-Verfahren], [Parent puffert Nachrichten. 
+    
+    
+    Das SED wacht regelmäßig auf und fragt sie ab.])
      #v(info-gap)
      #info([Polling-Intervall], [*Kurz:* mehr Funkaktivität, weniger Wartezeit. #v(sh(6pt)) *Lang:* weniger Funkaktivität, mehr Wartezeit.])],
   )

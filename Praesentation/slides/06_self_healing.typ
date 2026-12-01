@@ -1,3 +1,5 @@
+#import "../config.typ": write_slide_time, writer_jan
+
 = Self-Healing Mesh
 // Jan
 
@@ -90,7 +92,7 @@
 == Dynamisches Rerouting
 // Belege: silabs-routing, ot-mle, thread-fundamentals. Eigene schematische Topologie. Keine Garantie unterbrechungsfreier Zustellung.
 #{
-  let height-factor = 1.0
+  let height-factor = 1.2
   let h(x) = x * height-factor
   setup([
     #grid(columns: (1fr, 1fr), gutter: 16pt, align: top,
@@ -127,7 +129,7 @@ Alternativer Next Hop.], pad: h(10pt)),
 == Was passiert bei einem Geräteausfall?
 // Belege: silabs-routing, ot-roles, ot-hardware, thread-fundamentals.
 #{
-  let height-factor = 1.0
+  let height-factor = 1.2
   let h(x) = x * height-factor
   let box-height = h(116pt)
   let failure-box(symbol, title, description) = block(
@@ -145,50 +147,15 @@ Alternativer Next Hop.], pad: h(10pt)),
       failure-box(router([×], fill: blue), [Mesh Extender fällt aus],
         [Alternative Route wird gewählt, sofern vorhanden.]),
       failure-box(router([×], fill: leader), [Leader fällt aus],
-        [Ein anderer Router kann die Leaderrolle übernehmen.]),
+        [Ein anderer Router übernimmt die Leaderrolle.]),
       failure-box(router([P]), [Parent fällt aus],
         [Ein betroffenes End Device muss sich erneut anbinden.]),
       failure-box(block(width: 42pt, height: 34pt, spacing: 0pt)[
-        #place(center + horizon)[#text(fill: orange, size: 24pt)[↔ ×]]
+        #place(center + horizon)[#text(fill: orange, size: 24pt)[⇹]]
       ], [Funkpfad fehlt vollständig],
         [Netz kann sich in getrennte Partitionen aufteilen.]),
     )
     #v(h(13pt))
     #banner([Selbstheilung bedeutet Anpassung, nicht garantierte Erreichbarkeit.], pad: h(10pt))
-  ])
-}
-
-== Live-Demo: Routerausfall
-// Beleg: ot-cli, ot-hardware. CLI-Befehle direkt auf Board oder mit ot-ctl auf OTBR. Stabile Mesh-Local EID als Ping-Ziel verwenden; nicht RLOC. Alternative Topologie vorab nachweisen. Keine gemessenen Ergebnisse behauptet.
-#{
-  let height-factor = 1.0
-  let h(x) = x * height-factor
-  setup([
-    #grid(columns: (1.15fr, 1fr), gutter: 15pt, align: top,
-      [#panel([*Versuchsablauf*
-        #v(h(5pt))
-        + Mesh mit zwei möglichen Funkpfaden aufbauen
-        + Routingtabellen dokumentieren
-        + Kontinuierliche IPv6-Pings starten
-        + Router auf dem aktiven Pfad ausschalten
-        + Erreichbarkeit und Next Hop erneut prüfen
-      ], pad: h(12pt))],
-      [#panel([*Diagnose auf dem Router*
-        #v(h(5pt))
-        #text(size: 16pt)[`router table`]
-        #v(h(4pt))
-        #text(size: 16pt)[`neighbor table`]
-        #v(h(4pt))
-        #text(size: 16pt)[`state`]
-      ], pad: h(12pt))
-      #v(h(10pt))
-      #panel([*Messgrößen*
-        - Ausbleibende Echo Replies
-        - Zeit bis zur ersten neuen Antwort
-        - Änderung des Next Hops
-      ], pad: h(12pt))],
-    )
-    #v(h(12pt))
-    #banner([Vorher und nachher vergleichen: gleicher IPv6-Zielknoten, anderer Funkpfad.], pad: h(9pt))
   ])
 }

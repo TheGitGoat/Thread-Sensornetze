@@ -1,4 +1,4 @@
-#import "../config.typ": writer_jan
+#import "../config.typ": writer_jan, write_slide_time
 
 #set text(hyphenate: true)
 
@@ -6,7 +6,7 @@
 //Jan
 
 
-== Rollen für Paketweiterleitung #writer_jan
+== Rollen für Paketweiterleitung
 
 #let color-left = rgb("#2d579c")
 #let color-right = rgb("#00afd8")
@@ -27,6 +27,20 @@
       "../images/03_Paketweiterleitung.png",
       width: image-width,
     )
+
+        #v(-0pt)
+  #move(dx:-90pt)[
+          #text(
+        size: 10pt,
+        fill: gray,
+
+      )[
+        
+        Quelle: #link(
+          "https://openthread.io/guides/thread-primer/node-roles-and-types"
+        )[OpenThread – Node Roles and Types]
+      ]
+  ]
   ]
 
   // Textspalten im Vordergrund
@@ -52,8 +66,8 @@
 
       #v(0.8em)
 
-      - Leitet Pakete weiter
-      - Erweitert das Mesh-Netzwerk
+      - Leitet Pakete anderer Geräte weiter
+      - Kann als Parent für End Devices dienen
       - Funkempfänger dauerhaft aktiv
     ],
 
@@ -77,15 +91,15 @@
 
       #v(0.8em)
 
-      - Kommuniziert über einen Parent
-      - Leitet keine fremden Pakete weiter
-      - Funkempfänger zeitweise deaktivierbar
+      - Genau einem Parent zugeordnet
+      - Keine Weiterleitung fremder Pakete
+      - Funkempfänger je nach Typ dauerhaft aktiv oder zeitweise aus
     ],
   )
 ]
 
 
-== Gerätetypen #writer_jan
+== Gerätetypen
 
 #let color-left = rgb("#ffffff")
 #let color-right = rgb("#ffffff")
@@ -105,6 +119,19 @@
       "../images/03_Gerätetypen.png",
       width: image-width,
     )
+      #v(-0pt)
+  #move(dx:-75pt)[
+          #text(
+        size: 10pt,
+        fill: gray,
+
+      )[
+        
+        Quelle: #link(
+          "https://openthread.io/guides/thread-primer/node-roles-and-types"
+        )[OpenThread – Node Roles and Types]
+      ]
+  ]
   ]
 
   // Textspalten im Vordergrund
@@ -129,11 +156,12 @@
         ]
       ]
 
-      #v(0.8em)
+      #v(-0.5em)
 
-      - Leitet Pakete weiter
-      - Erweitert das Mesh-Netzwerk
+      - ECD: Router oder Standby End Device
+      - FED: ausschließlich End Device
       - Funkempfänger dauerhaft aktiv
+      - Verwaltet IPv6-Adresszuordnungen
     ],
 
     // Mitte bleibt leer
@@ -155,11 +183,12 @@
         ]
       ]
 
-      #v(0.8em)
+      #v(-0.5em)
 
-      - Kommuniziert über einen Parent
-      - Leitet keine fremden Pakete weiter
-      - Kann als Sleepy End Device arbeiten
+      - Ausschließlich End Device
+      - Sendet alle Nachrichten über den Parent
+      - MED: Funkempfänger dauerhaft aktiv
+      - SED: Funkempfänger zeitweise aus
     ],
   )
 ]
@@ -186,6 +215,19 @@
       "../images/03_Upgrade.png",
       width: image-width,
     )
+      #v(-0pt)
+  #move(dx:-150pt)[
+          #text(
+        size: 10pt,
+        fill: gray,
+
+      )[
+        
+        Quelle: #link(
+          "https://openthread.io/guides/thread-primer/node-roles-and-types"
+        )[OpenThread – Node Roles and Types]
+      ]
+  ]
   ]
 
   // Textbereich links
@@ -298,7 +340,22 @@
       "../images/03_Downgrade.png",
       width: image-width,
     )
+  #v(-0pt)
+  #move(dx:-150pt)[
+          #text(
+        size: 10pt,
+        fill: gray,
+
+      )[
+        
+        Quelle: #link(
+          "https://openthread.io/guides/thread-primer/node-roles-and-types"
+        )[OpenThread – Node Roles and Types]
+      ]
   ]
+
+  ]
+  
 
   // Textbereich links
   #grid(
@@ -423,7 +480,7 @@
       spacing: 0pt,
     )[
       #text(weight: "bold")[
-        Entstehung und Wiedervereinigung
+        Entstehung & Wiedervereinigung
       ]
 
       #v(8pt)
@@ -433,7 +490,7 @@
       - Automatische Vereinigung bei erneuter Verbindung
     ]
 
-    #v(14pt)
+    #v(30pt)
 
     // Box 2: Eigenständige Partitionen
     #block(
@@ -510,7 +567,7 @@
   ],
 )
 
-== Gerätelimits
+== Gerätelimits 
 
 // ========================================
 // ZENTRALE HÖHENANPASSUNG
