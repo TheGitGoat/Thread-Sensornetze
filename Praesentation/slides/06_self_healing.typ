@@ -1,4 +1,5 @@
-#import "../config.typ": write_slide_time, writer_jan
+#import "../config.typ": writer_jan, writer_anthony, write_slide_time
+
 
 = Self-Healing Mesh
 // Jan
@@ -159,3 +160,50 @@ Alternativer Next Hop.], pad: h(10pt)),
     #banner([Selbstheilung bedeutet Anpassung, nicht garantierte Erreichbarkeit.], pad: h(10pt))
   ])
 }
+
+== Open Thread Network Simulator (OTNS) #writer_anthony #write_slide_time("03:00")
+
+=== Geräte
+- 1x Border Router
+- 3x Full Thread Device
+- 3x Sleepy End Device
+
+=== Szenaren
+- Netzwerkaufbau
+- Ausfall eines Routers
+// - Veränderung der Topologie
+
+// == Live-Demo: Routerausfall
+// // Beleg: ot-cli, ot-hardware. CLI-Befehle direkt auf Board oder mit ot-ctl auf OTBR. Stabile Mesh-Local EID als Ping-Ziel verwenden; nicht RLOC. Alternative Topologie vorab nachweisen. Keine gemessenen Ergebnisse behauptet.
+// #{
+//   let height-factor = 1.0
+//   let h(x) = x * height-factor
+//   setup([
+//     #grid(columns: (1.15fr, 1fr), gutter: 15pt, align: top,
+//       [#panel([*Versuchsablauf*
+//         #v(h(5pt))
+//         + Mesh mit zwei möglichen Funkpfaden aufbauen
+//         + Routingtabellen dokumentieren
+//         + Kontinuierliche IPv6-Pings starten
+//         + Router auf dem aktiven Pfad ausschalten
+//         + Erreichbarkeit und Next Hop erneut prüfen
+//       ], pad: h(12pt))],
+//       [#panel([*Diagnose auf dem Router*
+//         #v(h(5pt))
+//         #text(size: 16pt)[`router table`]
+//         #v(h(4pt))
+//         #text(size: 16pt)[`neighbor table`]
+//         #v(h(4pt))
+//         #text(size: 16pt)[`state`]
+//       ], pad: h(12pt))
+//       #v(h(10pt))
+//       #panel([*Messgrößen*
+//         - Ausbleibende Echo Replies
+//         - Zeit bis zur ersten neuen Antwort
+//         - Änderung des Next Hops
+//       ], pad: h(12pt))],
+//     )
+//     #v(h(12pt))
+//     #banner([Vorher und nachher vergleichen: gleicher IPv6-Zielknoten, anderer Funkpfad.], pad: h(9pt))
+//   ])
+// }

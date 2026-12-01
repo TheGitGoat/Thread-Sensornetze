@@ -6,10 +6,14 @@
 // Einheitliches Theme für die gesamte Präsentation
 #show: thread-theme
 
+#show footnote.entry: set text(size: 12pt)
+
 #set strong(delta: 500)
 
 // Titelfolie
 #title-slide()
+
+#outline(depth: 1)
 
 // 01 - Einführung
 #include "slides/01_introduction.typ"
@@ -45,7 +49,7 @@
 #include "slides/11_conclusion.typ"
 
 
-#set text(size:16pt)
+#set text(size:18pt)
 #slide[
   = Literaturverzeichnis
   #bibliography("bibliography.bib", style: "ieee")

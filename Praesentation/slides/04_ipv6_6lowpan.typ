@@ -1,14 +1,15 @@
 #import "../config.typ": writer_anthony, write_slide_time
 
 //Fachlicher Hinweis: Die 2 Byte beziehen sich auf den minimalen komprimierten IPv6-Header im günstigen Fall, nicht auf den gesamten Funkframe. Zusätzliche Adressinformationen, Transport-Header und andere Felder können weiterhin Platz benötigen.
-= 6LoWPAN #writer_anthony #write_slide_time("04:00")
+= 6LoWPAN #writer_anthony #write_slide_time("07:00")
 == Begriffe #writer_anthony #write_slide_time("00:20")
 Internet Protocol version 6 *(IPv6)* \
+Wireless Personal Area Network *(WPAN)* \
 Low-power Wireless Personal Area Networks *(LoWPAN)* \
 \
 IPv6 over Low-Power Wireless Personal Area Networks *(6LoWPAN)*
 
-== LoWPAN #writer_anthony #write_slide_time("00:20")
+== 6LoWPAN #writer_anthony #write_slide_time("00:20")
 === IEEE 802.3 (Ethernet) und IEEE 802.11 (Wi-Fi)
 - Klassische Netze
 Overhead bei:
@@ -22,28 +23,27 @@ Overhead bei:
 #figure(
   image("../pictures/sensors-24-00073-g001.png", width: 80%),
   caption: [
-    IPHC: https://mdpi-res.com/sensors/sensors-24-00073/article_deploy/html/images/sensors-24-00073-g001.png
+    IP und 6LoWPAN Stack im Vergleich aus @vandervelden_evaluation_2023
   ],
+  numbering: none,
 )
 
-== 6LoWPAN-GHC  #writer_anthony #write_slide_time("00:20")
-Generic Header Compression (6LoWPAN-GHC)
+// == Generic Header Compession  #writer_anthony #write_slide_time("00:20")
+
+// === Generic Header Compression (6LoWPAN-GHC)
+
+// - IP Header Compression *(6LoWPAN-IPHC)*
+// - Fragmentation
+
+// == Header Compression - Framegröße #write_slide_time("00:20")
+// - Addresse mit Netzanteil und Hostanteil
+// - Host auf mehreren Addressen erreichbar 
 
 
-IP Header Compression *(6LoWPAN-IPHC)*
+== Header Compression #writer_anthony #write_slide_time("00:40")
 
-- Header Compression
-- Fragmentierung
-
-== Header Compression - Framegröße #write_slide_time("20:00")
-- Addresse mit Netzanteil und Hostanteil
-- Host auf mehreren Addressen erreichbar 
-
-
-== Header Compression - Herausforderungen #writer_anthony #write_slide_time("00:40")
-- bisheriges Protokoll nur UDP
-- 
-
+6LoWPAN IP Header Compression *(6LoWPAN-IPHC)*
+- Nutzung von Netzwerkkontext und gemeinsamer Informationen
 
 #grid(
   columns: (1fr, 1fr),
@@ -52,55 +52,99 @@ IP Header Compression *(6LoWPAN-IPHC)*
   [
     *IPv6*
     - IPv6-Header: 40 Byte
-    - kleinste MTU: 1280 Byte
-    Beispiel IPv6: (8 Byte + 8 Byte)\
-    fe80:0000:0000:0000 : 347a:b43:e8ce:5db7
+    - kleinste MTU: 1280 Byte \
+    \
+
+    *Addresse Beispiel:* \
+    - fe80:0000:0000:0000:347a:b43:e8ce:5db7 \ (8 Byte + 8 Byte = *16 Byte*)\
   ],
 
   [
     *IEEE 802.15.4*
     - Maximale Framegröße: 127 Byte
-    // - Begrenzte Bandbreite und Energie
     \
     \
-    Bsp 6LoWPAN: (2Byte) \ 5db7
+    *Adresse Beispiel 6LoWPAN:*\ 
+    - 5db7 \ *(2 Byte)* 
   ],
 )
 
 
-
-== Header Compression bei ICMPv6  #writer_anthony #write_slide_time("00:30")
+== Header Compression - Paket Beispiel  #writer_anthony #write_slide_time("00:30")
 
 #figure(
   image("../pictures/sensors-24-00073-g002.png", width: 100%),
   caption: [
-    IPHC: https://mdpi-res.com/sensors/sensors-24-00073/article_deploy/html/images/sensors-24-00073-g002.png
+    Header Compression eines DODAG Information Object (DIO) ohne Compession des ICMPv6 Teils aus @vandervelden_evaluation_2023
   ],
+  numbering: none,
+)
+
+== Fragmentierung #writer_anthony #write_slide_time("01:00")
+
+#figure(```
+                     1                   2                   3
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|1 1 0 0 0|    datagram_size    |         datagram_tag          |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+```,
+caption: "First Fragment aus RFC 4944",
+supplement: "Abbildung"
+)
+#figure(```
+                     1                   2                   3
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|1 1 1 0 0|    datagram_size    |         datagram_tag          |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|datagram_offset|
++-+-+-+-+-+-+-+-+
+```,
+caption: "N-Fragment aus RFC 4944",
+supplement: "Abbildung"
 )
 
 
 
-== Fragmentierung #writer_anthony #write_slide_time("01:00")
-
-todo
 
 
+== Scopes in OpenThread #writer_anthony #write_slide_time("00:40")
 
-== Scopes #writer_anthony #write_slide_time("00:40")
+// - Unicast
+// - Multicast
+// - Anycast
 
-Geräte hören auf mehrer Adressen
+// - Geräte hören auf mehrer Adressen
 
-Scopes: \
-Localhost: ::1 \
-Link-Local-Scope fe80.. \#nicht routbar \
-Multicast-Scope ff.. \
-Unique-Local-Scope fc.. fd.. \
-Global Scope 2.. 3.. 4.. 5..
+#figure(
+  caption: [OpenThread IPv6 Scopes aus @openthreadipv6addressing.],
+  table(
+    columns: (1fr, 1fr),
+    align: center,
+    [*Scope*], [*Präfix*],
+    [Link-Local-Scope], [fe80::/16],
+    [Link-Local FTDs und MEDs], [ff02::1],
+    [Link-Local FTDs], [ff02::2],
+    [Mesh-Local FTDs und MEDs], [ff03::1],
+    [Mesh-Local FTDs], [ff03::2],
+  
+  ),
+  numbering: none,
+  // [Mesh-Local-Scope], [fd00::/8],
+  // [Multicast-Scope], [ff00::/8],
+  // [Unique-Local-Scope], [fc00::/7 (fc.. und fd..)],
+  // [Global Scope], [2000::/3 (2000.. bis 3fff..)],
+)
+
+// Localhost: ::1 \
+// Link-Local-Scope fe80.. \#nicht routbar \
+// Multicast-Scope ff.. \
+// Unique-Local-Scope fc.. fd.. \
+// Global Scope 2.. 3.. 4.. 5..
 
 
-
-
-== RLOC16 - Zusammensetzung #writer_anthony #write_slide_time("00:20")
+== RLOC16 #writer_anthony #write_slide_time("00:20")
 #figure(
   image("../pictures/ot-primer-rloc.png", width: 80%),
   caption: [
@@ -139,20 +183,20 @@ Global Scope 2.. 3.. 4.. 5..
 
 
 
-#v(0.5em)
+// #v(0.5em)
 
-// #align(center)[
-//   #text(
-//     size: 20pt,
-//     weight: "bold",
-//     fill: rgb("#eb811b"),
-//   )[6LoWPAN als Anpassungsschicht]
+// // #align(center)[
+// //   #text(
+// //     size: 20pt,
+// //     weight: "bold",
+// //     fill: rgb("#eb811b"),
+// //   )[6LoWPAN als Anpassungsschicht]
+// // ]
+
+// #v(1fr)
+// #text(size: 9pt, fill: gray)[
+//   Quellen: RFC 4944; RFC 6282
 // ]
-
-#v(1fr)
-#text(size: 9pt, fill: gray)[
-  Quellen: RFC 4944; RFC 6282
-]
 
 
 // == Aufgaben von 6LoWPAN #writer_anthony
@@ -341,62 +385,62 @@ Global Scope 2.. 3.. 4.. 5..
 // ]
 
 
-== Ping und Traceroute #writer_anthony 
+// == Ping und Traceroute #writer_anthony #write_slide_time("00:30")
 
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 18pt,
+// #grid(
+//   columns: (1fr, 1fr),
+//   gutter: 18pt,
 
-  [
-    *Ping (ICMPv6)*
+//   [
+//     *Ping (ICMPv6)*
 
-    - Erreichbarkeit testen
-    - Round-Trip-Time messen
-    - Paketverluste erkennen
+//     - Erreichbarkeit testen
+//     - Round-Trip-Time messen
+//     - Paketverluste erkennen
 
-    ```sh
-    ping <IPv6-Adresse>
-    ```
-  ],
+//     ```sh
+//     ping <IPv6-Adresse>
+//     ```
+//   ],
 
-  [
-    *Traceroute*
+//   [
+//     *Traceroute*
 
-    - IP-Routinghops untersuchen
-    - Pfadänderungen analysieren
-    - Unterstützung prüfen
+//     - IP-Routinghops untersuchen
+//     - Pfadänderungen analysieren
+//     - Unterstützung prüfen
 
-    ```sh
-    traceroute -6 <IPv6-Adresse>
-    ```
-  ],
-)
+//     ```sh
+//     traceroute -6 <IPv6-Adresse>
+//     ```
+//   ],
+// )
 
-#v(1em)
+// #v(1em)
 
-#block(
-  fill: rgb("#f5f7f7"),
-  radius: 6pt,
-  inset: 12pt,
-)[
-  *Achtung:*
+// #block(
+//   fill: rgb("#f5f7f7"),
+//   radius: 6pt,
+//   inset: 12pt,
+// )[
+//   *Achtung:*
 
-  Traceroute zeigt IP-Hops, aber nicht zwingend
-  jeden einzelnen Funkhop im Thread-Mesh.
-]
+//   Traceroute zeigt IP-Hops, aber nicht zwingend
+//   jeden einzelnen Funkhop im Thread-Mesh.
+// ]
 
-#v(1fr)
-#text(size: 9pt, fill: gray)[
-  Quellen: OpenThread – CLI Reference;
-  RFC 4443 (ICMPv6)
-]
-
-
-== Wireshark: Ping #writer_anthony #write_slide_time("20:00")
+// #v(1fr)
+// #text(size: 9pt, fill: gray)[
+//   Quellen: OpenThread – CLI Reference;
+//   RFC 4443 (ICMPv6)
+// ]
 
 
-- TODO Bild noch einfügen
+// == Wireshark: Ping #writer_anthony #write_slide_time("01:00")
 
 
-== Wireshark: Fragmentierung #writer_anthony #write_slide_time("20:00")
-- TODO Bild noch einfügen
+// - TODO Bild noch einfügen
+
+
+// == Wireshark: Fragmentierung #writer_anthony #write_slide_time("01:00")
+// - TODO Bild noch einfügen
