@@ -49,7 +49,7 @@
 #include "slides/11_conclusion.typ"
 
 
-#set text(size:16pt)
+#set text(size:18pt)
 #slide[
   = Literaturverzeichnis
   #bibliography("bibliography.bib", style: "ieee")

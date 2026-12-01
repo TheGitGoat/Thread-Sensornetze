@@ -25,6 +25,7 @@ Overhead bei:
   caption: [
     IP und 6LoWPAN Stack im Vergleich aus @vandervelden_evaluation_2023
   ],
+  numbering: none,
 )
 
 // == Generic Header Compession  #writer_anthony #write_slide_time("00:20")
@@ -76,6 +77,7 @@ Overhead bei:
   caption: [
     Header Compression eines DODAG Information Object (DIO) ohne Compession des ICMPv6 Teils aus @vandervelden_evaluation_2023
   ],
+  numbering: none,
 )
 
 == Fragmentierung #writer_anthony #write_slide_time("01:00")
@@ -107,30 +109,39 @@ supplement: "Abbildung"
 
 
 
-== Scopes in IPv6 #writer_anthony #write_slide_time("00:40")
+== Scopes in OpenThread #writer_anthony #write_slide_time("00:40")
 
-- Unicast
-- Multicast
-- Anycast
+// - Unicast
+// - Multicast
+// - Anycast
 
-- Geräte hören auf mehrer Adressen
+// - Geräte hören auf mehrer Adressen
 
-#table(
-  columns: (1fr, 2fr),
-  align: center,
-  [*Scope*], [*Präfix*],
-  [Loopback], [::1],
-  [Link-Local-Scope], [fe80::/10 (nicht routbar)],
-  [Multicast-Scope], [ff00::/8],
-  [Unique-Local-Scope], [fc00::/7 (fc.. und fd..)],
-  [Global Scope], [2000::/3 (2000.. bis 3fff..)],
+#figure(
+  caption: [OpenThread IPv6 Scopes aus @openthreadipv6addressing.],
+  table(
+    columns: (1fr, 1fr),
+    align: center,
+    [*Scope*], [*Präfix*],
+    [Link-Local-Scope], [fe80::/16],
+    [Link-Local FTDs und MEDs], [ff02::1],
+    [Link-Local FTDs], [ff02::2],
+    [Mesh-Local FTDs und MEDs], [ff03::1],
+    [Mesh-Local FTDs], [ff03::2],
+  
+  ),
+  numbering: none,
+  // [Mesh-Local-Scope], [fd00::/8],
+  // [Multicast-Scope], [ff00::/8],
+  // [Unique-Local-Scope], [fc00::/7 (fc.. und fd..)],
+  // [Global Scope], [2000::/3 (2000.. bis 3fff..)],
 )
 
-Localhost: ::1 \
-Link-Local-Scope fe80.. \#nicht routbar \
-Multicast-Scope ff.. \
-Unique-Local-Scope fc.. fd.. \
-Global Scope 2.. 3.. 4.. 5..
+// Localhost: ::1 \
+// Link-Local-Scope fe80.. \#nicht routbar \
+// Multicast-Scope ff.. \
+// Unique-Local-Scope fc.. fd.. \
+// Global Scope 2.. 3.. 4.. 5..
 
 
 == RLOC16 #writer_anthony #write_slide_time("00:20")

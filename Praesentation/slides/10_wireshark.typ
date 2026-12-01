@@ -23,28 +23,37 @@
   caption: [
     E104-BT5040UA aus @cdebyte2022image
   ],
+  numbering: none,
 )
 
 == Paketmitschnitt - Ping #writer_anthony #write_slide_time("00:40")
 #figure(
   image("../pictures/wireshark-ping.png"),
-  caption: [Wireshark Ping und Child Kommunikation]
+  caption: [Wireshark Ping und Child Kommunikation],
+  numbering: none,
+  
 )
 
 == Paketmitschnitt - Fragmentierung #writer_anthony #write_slide_time("00:30")
 #figure(
   image("../pictures/wireshark-fragment.png"),
-  caption: [Wireshark Fragmente]
+  caption: [Wireshark Fragmente],
+  numbering: none,
+  
 )
 
 == Paketmitschnitt - MLE #writer_anthony #write_slide_time("00:30")
 #figure(
   image("../pictures/wireshark-mle-linklocal.png"),
-  caption: [Wireshark MLE Advertisement und Child Parent Kommunikation]
+  caption: [Wireshark MLE Advertisement und Child Parent Kommunikation],
+  numbering: none,
+  
 )
 #figure(
   image("../pictures/wireshark-mle-linklocal-table.png"),
-  caption: [Wireshark MLE Routing Table]
+  caption: [Wireshark MLE Routing Table],
+  numbering: none,
+  
 )
 
 == Wireshark und Sniffer im Projekt  #writer_anthony #write_slide_time("00:30")
