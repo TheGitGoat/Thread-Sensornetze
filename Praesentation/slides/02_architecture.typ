@@ -446,6 +446,171 @@
   )
 ]
 
+== Weitere Rollen: Leader und Border Router #writer_jan #write_slide_time("2:00")
+
+#{
+  // ========================================
+  // ZENTRALE LAYOUTPARAMETER
+  // ========================================
+
+  let height-factor = 1.
+  let sh(x) = x * height-factor
+
+  // Farben
+  let color-leader = rgb("#222222")
+  let color-border = rgb("#2d579c")
+  let color-box = rgb("#e5eff4")
+  let color-text = rgb("#23373b")
+
+  // Spalten und Abbildung
+  let columns = (45%, 52.5%)
+  let column-gap = 2.5%
+  let image-width = 100%
+  let image-height = 280pt
+
+  // Abstände
+  let box-pad = 9pt
+  let box-gap = 30pt
+  let header-pad = 6pt
+  let header-gap = 8pt
+  let list-gap = 5pt
+  let section-gap = 10pt
+  let source-gap = 3pt
+  let summary-pad = 8pt
+
+  // Schriftgrößen
+  let body-size = 16pt
+  let header-size = 20pt
+  let summary-size = 15pt
+  let source-size = 10pt
+  let leading = 0.45em
+
+  // ========================================
+  // HILFSFUNKTION
+  // ========================================
+
+  let role-box(title, color, items) = block(
+    width: 100%,
+    fill: color-box,
+    radius: 6pt,
+    inset: (x: box-pad, y: sh(box-pad)),
+    spacing: 0pt,
+    breakable: false,
+  )[
+    #set text(size: body-size, fill: color-text)
+    #set par(leading: leading)
+    #set block(spacing: 0pt)
+
+    #block(
+      width: 100%,
+      fill: color,
+      radius: 4pt,
+      inset: sh(header-pad),
+    )[
+      #align(center)[
+        #text(
+          size: header-size,
+          weight: "bold",
+          fill: white,
+        )[#title]
+      ]
+    ]
+
+    #v(sh(header-gap))
+
+    #list(
+      spacing: sh(list-gap),
+      tight: true,
+      ..items,
+    )
+  ]
+
+  // ========================================
+  // FOLIENLAYOUT
+  // ========================================
+
+  set block(spacing: 0pt)
+
+  grid(
+    columns: columns,
+    gutter: column-gap,
+    align: left + horizon,
+
+    // ------------------------------------
+    // TEXTBOXEN LINKS
+    // ------------------------------------
+
+    [
+      #role-box(
+        [Leader],
+        color-leader,
+        (
+          [Verwaltet die Router einer Partition],
+          [Koordiniert Router-ID-Zuweisungen],
+          [Verwaltet und verteilt Network Data],
+          [Genau einer pro Partition],
+        ),
+      )
+
+      #v(sh(box-gap))
+
+      #role-box(
+        [Border Router],
+        color-border,
+        (
+          [Verbindet Thread mit externen IP-Netzen],
+          [Stellt Präfixe und Routen bereit],
+          [Für das interne Mesh nicht erforderlich],
+          [Mehrere pro Netzwerk möglich],
+        ),
+      )
+    ],
+
+    // ------------------------------------
+    // ABBILDUNG RECHTS
+    // ------------------------------------
+
+    [
+      #align(center)[
+        #image(
+          "../images/03_Router_Leader.png",
+          width: image-width,
+          height: sh(image-height),
+          fit: "contain",
+        )
+
+        #v(sh(source-gap))
+
+        #text(size: source-size, fill: gray)[
+          Quelle: #link(
+            "https://openthread.io/guides/thread-primer/node-roles-and-types#other-roles-and-types"
+          )[OpenThread – Node Roles and Types]
+        ]
+      ]
+    ],
+  )
+
+  v(sh(section-gap))
+
+  // --------------------------------------
+  // KERNAUSSAGE
+  // --------------------------------------
+
+  block(
+    width: 100%,
+    fill: color-border,
+    radius: 6pt,
+    inset: sh(summary-pad),
+    breakable: false,
+  )[
+    #align(center)[
+      #text(size: summary-size, fill: white)[
+        Keine zentrale Vermittlungsstelle
+        für das interne Mesh-Routing.
+      ]
+    ]
+  ]
+}
 
 == Partitionen
 
