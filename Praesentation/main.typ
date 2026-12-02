@@ -51,6 +51,6 @@
 
 #set text(size:18pt)
 #slide[
-  = Literaturverzeichnis
-  #bibliography("bibliography.bib", style: "ieee")
+  // = Literaturverzeichnis
+  #bibliography("bibliography.bib", style: "ieee", title: "Literaturverzeichnis")
 ]

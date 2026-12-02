@@ -58,7 +58,7 @@
 #let f2-info-title-gap = 8pt       // Abstand Titel / Text
 
 // FOLIE 3 — Hardwarevarianten
-#let f3-height = 1.0             // Vertikale Größen und Abstände
+#let f3-height = 0.95             // Vertikale Größen und Abstände
 #let f3-column-gap = 12pt        // Horizontaler Abstand SoC / NCP / RCP
 #let f3-card-pad = 10pt          // Innenabstand der hellblauen Karten
 #let f3-title-height = 42pt       // Bereich für Kürzel und Langform
